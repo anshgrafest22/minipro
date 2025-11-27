@@ -1,0 +1,233 @@
+.pattern-manager {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px 50px;
+    margin: 20px 30px;
+    border-radius: 6px;
+    background: white;
+}
+
+.pattern-selector {
+    margin-bottom: 40px;
+}
+
+.pattern-selector h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.pattern-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pattern-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pattern-card.selected {
+    border: 2px solid #6079ff;
+    background: #f8f9ff;
+}
+
+.pattern-thumbnail {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.pattern-info {
+    padding: 10px 0;
+}
+
+.pattern-info h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.pattern-info p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.add-product-form {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.add-product-form h2 {
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Reuse existing styles from AddProduct.css */
+.addproduct-itemfield {
+    width: 100%;
+    color: #7b7b7b;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.addproduct-itemfield input,
+.addproduct-itemfield textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border-radius: 4px;
+    padding: 15px;
+    border: 1px solid #c3c3c3;
+    outline: none;
+    color: #7b7b7b;
+    font-family: "poppins";
+    font-size: 14px;
+}
+
+.addproduct-itemfield input {
+    height: 50px;
+}
+
+.design-details-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.addproduct-stock {
+    margin: 20px 0;
+    padding: 20px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.addproduct-stock p {
+    color: #7b7b7b;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stock-input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.stock-input label {
+    min-width: 30px;
+    color: #7b7b7b;
+}
+
+.stock-input input {
+    width: 80px;
+    height: 40px;
+    border-radius: 4px;
+    border: 1px solid #c3c3c3;
+    padding: 0 10px;
+    outline: none;
+    color: #7b7b7b;
+}
+
+.addproduct-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.image-upload {
+    text-align: center;
+}
+
+.image-upload p {
+    color: #7b7b7b;
+    margin-bottom: 10px;
+}
+
+.addproduct-thumbnail-img {
+    height: 150px;
+    width: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin: 10px 0;
+    border: 2px dashed #c3c3c3;
+    padding: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.addproduct-thumbnail-img:hover {
+    border-color: #6079ff;
+}
+
+.addproduct-btn {
+    margin-top: 30px;
+    width: 160px;
+    height: 50px;
+    border-radius: 6px;
+    background: #6079ff;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.addproduct-btn:hover {
+    background: #4c61cc;
+}
+
+@media(max-width: 800px) {
+    .pattern-manager {
+        width: auto;
+        padding: 20px;
+        margin: 15px;
+    }
+
+    .patterns-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .pattern-thumbnail {
+        height: 120px;
+    }
+
+    .add-product-form {
+        padding: 20px;
+    }
+
+    .addproduct-images {
+        grid-template-columns: 1fr;
+    }
+
+    .addproduct-thumbnail-img {
+        height: 120px;
+        width: 120px;
+    }
+
+    .stock-input {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stock-input input {
+        width: 100%;
+    }
+}

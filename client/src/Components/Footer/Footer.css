@@ -1,0 +1,146 @@
+/* Footer Container */
+.footer {
+    background-color: #f9f9f9;
+    padding: 20px 10px; /* compact height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* smaller spacing */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    margin-top: auto; /* stick to bottom */
+}
+
+/* Social Icons */
+.footer-social-icon {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.footer-icon-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-icon-container img {
+    width: 22px;
+    height: 22px;
+}
+
+.footer-icon-container:hover {
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Quick Links */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links h4 {
+    font-size: 18px;
+    color: #222;
+    margin: 0;
+    text-align: center;
+}
+
+.footer-links ul {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-links li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-links li a:hover {
+    color: #ff4081;
+}
+
+/* Logo + Copyright */
+.footer-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.footer-logo img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-logo p {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+}
+
+.footer-logo .copyright {
+    font-size: 13px;
+    color: #777;
+    font-weight: 400;
+}
+
+/* Responsive Styles */
+@media (max-width: 800px) {
+    .footer {
+        padding: 15px 10px;
+        gap: 12px;
+    }
+
+    .footer-links ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .footer-links h4 {
+        font-size: 16px;
+    }
+
+    .footer-links li a {
+        font-size: 14px;
+    }
+
+    .footer-icon-container img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footer-logo p {
+        font-size: 18px;
+    }
+
+    .footer-logo .copyright {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-links ul {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+}

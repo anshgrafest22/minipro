@@ -1,0 +1,193 @@
+/* Heritage/Luxury Theme Variables */
+:root {
+  --heritage-gold: #bfa14a;
+  --heritage-gold-light: #e6d3b3;
+  --heritage-brown: #4b2e05;
+  --heritage-bg: #f5efe6;
+  --heritage-bg-dark: #f9f6ef;
+  --heritage-accent: #7c4a02;
+  --heritage-shadow: 0 2px 12px rgba(191, 161, 74, 0.08);
+  --heritage-radius: 16px;
+  --heritage-font: 'Merriweather', 'Georgia', 'Times New Roman', serif;
+  --heritage-heading: 'Playfair Display', 'Merriweather', serif;
+  --heritage-transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+/* --- Responsive, Modern, Heritage Theme Enhancements --- */
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--heritage-font);
+  background: var(--heritage-bg);
+  color: var(--heritage-brown);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+h1, h2, h3, .royal-heading {
+  font-family: var(--heritage-heading);
+  color: var(--heritage-accent);
+  letter-spacing: 1.2px;
+  text-shadow: 0 2px 8px var(--heritage-gold-light);
+  font-weight: 700;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2vw;
+}
+
+/* Tray and Card Animations */
+.pattern-tray-item, .product-tray a, .pattern-product-card {
+  transition: box-shadow var(--heritage-transition), border var(--heritage-transition), background var(--heritage-transition), transform var(--heritage-transition);
+}
+.pattern-tray-item:hover, .product-tray a:hover, .pattern-product-card:hover {
+  box-shadow: 0 4px 24px var(--heritage-gold-light, #e6d3b3);
+  border: 2px solid var(--heritage-gold, #bfa14a);
+  background: linear-gradient(90deg, #fffbe6 0%, #f9f6ef 100%);
+  transform: translateY(-2px) scale(1.03);
+  z-index: 2;
+}
+.pattern-tray-item.selected, .product-tray a.selected {
+  box-shadow: 0 4px 24px var(--heritage-gold, #bfa14a);
+  border: 2px solid var(--heritage-gold, #bfa14a);
+  background: linear-gradient(90deg, #fffbe6 0%, #f9f6ef 100%);
+}
+
+/* Button Animations */
+.buy-now-btn, .add-to-cart-btn, .productdisplay-right button {
+  transition: background var(--heritage-transition), color var(--heritage-transition), box-shadow var(--heritage-transition), transform var(--heritage-transition);
+}
+.buy-now-btn:hover, .add-to-cart-btn:hover, .productdisplay-right button:hover {
+  box-shadow: 0 6px 24px var(--heritage-gold, #bfa14a);
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* --- Universal Responsive Fixes for All Trays and Cards --- */
+
+/* Trays: always fit viewport, allow horizontal scroll, no overflow */
+.pattern-tray, .design-tray, .product-tray {
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  flex-wrap: nowrap !important;
+  box-sizing: border-box;
+}
+.pattern-tray-item, .product-tray a {
+  flex: 0 0 auto !important;
+  min-width: 80px;
+  max-width: 140px;
+  box-sizing: border-box;
+}
+
+/* Cards: shrink and wrap, never overflow */
+.pattern-product-card {
+  min-width: 120px;
+  max-width: 98vw;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+.fabric-products-list {
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+  justify-content: flex-start !important;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+/* Main content: always fit viewport */
+.container, .productdisplay, .fabric-products-tray-layout, .descriptionbox {
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+  padding-left: 2vw;
+  padding-right: 2vw;
+}
+
+/* Font and padding scale for mobile */
+@media (max-width: 600px) {
+  .container, .productdisplay, .fabric-products-tray-layout, .descriptionbox {
+    padding-left: 1vw;
+    padding-right: 1vw;
+  }
+  .pattern-tray-label, .productdisplay-right h1, .productdisplay-right-sizes div, .buy-now-btn, .add-to-cart-btn {
+    font-size: 0.9rem !important;
+    padding: 0.4rem 0.7rem !important;
+  }
+  .pattern-product-card {
+    padding: 0.4rem 0.2rem !important;
+  }
+}
+
+/* Prevent any element from causing horizontal scroll */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Show full images in cards and trays, prevent cropping */
+.pattern-product-card img,
+.pattern-tray-img,
+.productdisplay-main-img,
+.productdisplay-img-list img {
+  object-fit: contain !important;
+  background: #fff !important;
+  padding: 0.3rem !important;
+  border-radius: 10px !important;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* Ensure card and tray image containers have fixed aspect ratio for neatness */
+.pattern-product-card img,
+.productdisplay-main-img {
+  aspect-ratio: 3/4;
+}
+.pattern-tray-img {
+  aspect-ratio: 1/1;
+}
+.productdisplay-img-list img {
+  aspect-ratio: 3/4;
+}
+
+/* Modern Touches */
+.pattern-tray-item, .product-tray a, .pattern-product-card {
+  cursor: pointer;
+  outline: none;
+}
+.pattern-tray-item:active, .product-tray a:active, .pattern-product-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px var(--heritage-gold, #bfa14a);
+}
+
+/* Subtle fade-in for main content */
+.container, .productdisplay, .pattern-product-card, .descriptionbox {
+  animation: fadein-heritage 0.7s cubic-bezier(.4,0,.2,1);
+}
+@keyframes fadein-heritage {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Hide design tray on phone screens for product view */
+@media (max-width: 600px) {
+  .design-tray.hide-on-mobile {
+    display: none !important;
+  }
+}

@@ -1,0 +1,68 @@
+.breadcrum {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--heritage-accent, #5e5e5e);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 2.5rem auto 1.5rem auto;
+    max-width: 1200px;
+    text-transform: capitalize;
+    font-family: var(--heritage-heading);
+    letter-spacing: 0.5px;
+    background: var(--heritage-bg-dark, #f9f6ef);
+    border-radius: 12px;
+    padding: 1.1rem 2vw 1.1rem 2vw;
+    box-shadow: 0 2px 8px #e6d3b3;
+    justify-content: center;
+}
+.breadcrum a {
+    color: var(--heritage-accent, #7c4a02);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s;
+}
+.breadcrum a:hover {
+    color: var(--heritage-gold, #bfa14a);
+}
+.breadcrum span {
+    color: var(--heritage-gold, #bfa14a);
+    font-size: 1.2em;
+    font-weight: 700;
+}
+@media (max-width: 900px) {
+    .breadcrum {
+        margin: 1.2rem 1vw 1rem 1vw;
+        font-size: 1rem;
+        padding: 0.7rem 1vw 0.7rem 1vw;
+        justify-content: flex-start;
+    }
+    .fabric-products-tray-layout {
+        gap: 0.7rem !important;
+    }
+    .design-tray {
+        margin-right: 0.7rem !important;
+    }
+    .productdisplay {
+        gap: 1rem !important;
+    }
+}
+@media (min-width: 900px) {
+  .fabric-products-tray-layout, .productdisplay {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 1200px;
+  }
+}
+
+.fabric-products-tray-layout {
+  gap: 1.2rem !important;
+}
+
+.design-tray {
+  margin-right: 1.2rem !important;
+}
+
+.productdisplay {
+  gap: 2rem !important;
+}

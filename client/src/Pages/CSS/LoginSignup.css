@@ -1,0 +1,159 @@
+/* Background & Section with watermark */
+.responsive-bg {
+    min-height: 100vh;
+    width: 100vw;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.responsive-bg::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; /* adjust size of watermark */
+    height: 200px;
+    background: url('../../Components/Assets/kalpvastra-logo.png') no-repeat center center;
+    background-size: contain;
+    opacity: 0.5; /* 50% visibility */
+    z-index: 0;
+}
+
+/* Container */
+.responsive-container {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.3); /* semi-transparent */
+    backdrop-filter: blur(2px); /* subtle blur for readability */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 32px 40px;
+    max-width: 400px;
+    width: 100%;
+    margin: 32px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+
+/* Title */
+.loginsignup-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #bfa14a; /* gold accent like buttons */
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Form Fields */
+.loginsignup-fields {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-theme {
+    height: 48px;
+    width: 100%;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #333;
+    background: #fff;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.input-theme::placeholder {
+    color: #999;
+}
+
+.input-theme:focus {
+    border-color: #bfa14a;
+    outline: none;
+    box-shadow: 0 0 6px rgba(191, 161, 74, 0.3);
+}
+
+/* Submit Button */
+.btn-theme {
+    width: 100%;
+    height: 48px;
+    background-color: #bfa14a;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(191,161,74,0.2);
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-theme:hover {
+    background-color: #a88f42;
+    box-shadow: 0 4px 12px rgba(191,161,74,0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .responsive-container {
+        max-width: 80%;
+        padding: 28px 24px;
+    }
+    .loginsignup-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .responsive-container {
+        max-width: 90%;
+        padding: 24px 20px;
+    }
+    .loginsignup-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    .btn-theme {
+        height: 46px;
+        font-size: 1rem;
+    }
+    .input-theme {
+        height: 46px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .responsive-bg {
+        padding: 0 8px;
+    }
+    .responsive-container {
+        max-width: 100%;
+        padding: 20px 12px;
+        margin: 0;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+    .loginsignup-title {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+    }
+    .btn-theme {
+        height: 44px;
+        font-size: 0.95rem;
+    }
+    .input-theme {
+        height: 44px;
+        font-size: 0.9rem;
+    }
+}
